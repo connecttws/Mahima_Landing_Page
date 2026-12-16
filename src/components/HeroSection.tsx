@@ -60,31 +60,11 @@ export default function HeroSection() {
             </p>
           </motion.div>
 
-          {/* 3 Animated Pill Highlights */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.25, duration: 0.7 }}
-            className="mt-5 sm:mt-7 flex flex-row flex-wrap items-stretch justify-center gap-2 sm:gap-4 text-[11px] sm:text-sm font-semibold text-secondary w-full"
-          >
-            {highlights.map((label) => (
-              <div
-                key={label}
-                className="relative flex overflow-hidden rounded-full p-[1.5px] shadow-sm"
-              >
-                <div className="absolute left-1/2 top-1/2 aspect-square w-[250%] -translate-x-1/2 -translate-y-1/2 animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#0d9488_50%,transparent_100%)] opacity-80" />
-                <div className="relative flex items-center justify-center bg-white/95 backdrop-blur px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-center leading-tight">
-                  <span>{label}</span>
-                </div>
-              </div>
-            ))}
-          </motion.div>
-
           {/* VSL Video Container */}
           <motion.div
             initial={{ opacity: 0, y: 28 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.45, duration: 0.7 }}
+            transition={{ delay: 0.25, duration: 0.7 }}
             className="mt-7 sm:mt-10 relative w-full max-w-3xl mx-auto aspect-video bg-secondary rounded-2xl shadow-2xl overflow-hidden group border-4 border-white/70"
           >
             {SITE_CONFIG.vslEmbedUrl ? (
@@ -130,12 +110,12 @@ export default function HeroSection() {
             )}
           </motion.div>
 
-          {/* Primary CTA */}
+          {/* Primary CTA (Centered on all viewports, helper text below) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.65, duration: 0.7 }}
-            className="mt-7 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
+            transition={{ delay: 0.45, duration: 0.7 }}
+            className="mt-7 sm:mt-10 flex flex-col items-center justify-center gap-3 text-center"
           >
             <button
               type="button"
@@ -146,9 +126,29 @@ export default function HeroSection() {
               BOOK YOUR CONSULTATION
               <div className="absolute inset-0 rounded-full ring-2 ring-primary ring-offset-2 ring-offset-background opacity-0 transition-opacity group-hover:opacity-100" />
             </button>
-            <p className="text-xs sm:text-sm text-foreground/65 font-medium">
+            <p className="text-xs sm:text-sm text-foreground/65 font-medium max-w-md mx-auto">
               Personalised assessment of your labs, routine &amp; metabolic triggers.
             </p>
+          </motion.div>
+
+          {/* 3 Animated Pill Highlights (After VSL & CTA) */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.65, duration: 0.7 }}
+            className="mt-6 sm:mt-8 flex flex-row flex-wrap items-stretch justify-center gap-2 sm:gap-4 text-[11px] sm:text-sm font-semibold text-secondary w-full"
+          >
+            {highlights.map((label) => (
+              <div
+                key={label}
+                className="relative flex overflow-hidden rounded-full p-[1.5px] shadow-sm"
+              >
+                <div className="absolute left-1/2 top-1/2 aspect-square w-[250%] -translate-x-1/2 -translate-y-1/2 animate-[spin_4s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,transparent_0%,#0d9488_50%,transparent_100%)] opacity-80" />
+                <div className="relative flex items-center justify-center bg-white/95 backdrop-blur px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full text-center leading-tight">
+                  <span>{label}</span>
+                </div>
+              </div>
+            ))}
           </motion.div>
         </div>
       </div>
