@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CalendarCheck, Award, Globe, Clock, Coffee, Activity, Brain, Droplets, Flame } from "lucide-react";
+import Image from "next/image";
+import { CalendarCheck, Clock, Coffee, Activity, Brain, Droplets, Flame } from "lucide-react";
 import { useConsultation } from "@/components/ConsultationModal";
 
 const personalStruggles = [
@@ -25,7 +26,7 @@ export default function MeetMahimaSection() {
 
       <div className="mx-auto max-w-7xl px-4 md:px-6 lg:px-8 relative z-10">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-center">
-          {/* Editorial Coach Profile Card (Portrait Frame) */}
+          {/* Coach Portrait Frame */}
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -33,41 +34,28 @@ export default function MeetMahimaSection() {
             transition={{ duration: 0.7 }}
             className="w-full lg:w-5/12 flex justify-center lg:justify-end"
           >
-            <div className="relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] bg-gradient-to-br from-[#163454] via-[#0f2942] to-[#08192b] border border-sky-300/20 overflow-hidden shadow-2xl flex flex-col justify-between p-8 text-white">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(56,189,248,0.2),transparent_60%)] pointer-events-none" />
-
-              <div className="relative z-10 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-teal-200">
-                  <Award className="w-4 h-4 text-amber-300" />
-                  10+ Years Experience
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 text-xs font-semibold text-teal-200">
-                  <Globe className="w-4 h-4 text-teal-300" />
-                  1,000+ Clients
-                </span>
-              </div>
-
-              <div className="relative z-10 my-auto flex flex-col items-center text-center py-6">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-teal-500 to-teal-700 p-1 shadow-xl mb-5">
-                  <div className="w-full h-full rounded-full bg-[#072e2f] flex items-center justify-center border border-white/20">
-                    <span className="font-signature text-5xl text-white pt-2">
-                      MS
-                    </span>
-                  </div>
+            <div className="relative w-full max-w-md aspect-[4/5] rounded-[2.5rem] bg-[#0f2942] border border-sky-300/20 overflow-hidden shadow-2xl group">
+              <Image
+                src="/images/mahima%20maam%20image.png"
+                alt="Mahima Setia - Metabolic Reset Specialist & Certified Diabetes Educator"
+                fill
+                priority
+                className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
+                sizes="(max-width: 768px) 90vw, 448px"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08192b]/85 via-transparent to-transparent pointer-events-none" />
+              <div className="absolute bottom-4 left-4 right-4 z-10 rounded-2xl bg-[#0b253c]/80 backdrop-blur-md border border-sky-200/20 px-4 py-3 text-white flex items-center justify-between gap-3">
+                <div>
+                  <p className="font-signature text-2xl sm:text-3xl leading-none pt-1">
+                    Mahima Setia
+                  </p>
+                  <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-teal-300 font-semibold mt-1">
+                    Certified Diabetes Educator
+                  </p>
                 </div>
-                <p className="font-signature text-4xl sm:text-5xl text-white">
-                  Mahima Setia
-                </p>
-                <p className="mt-2 text-xs sm:text-sm uppercase tracking-[0.18em] text-teal-300 font-semibold">
-                  Certified Diabetes Educator
-                </p>
-              </div>
-
-              <div className="relative z-10 rounded-2xl bg-white/10 border border-sky-200/15 p-4 backdrop-blur-sm text-center">
-                <p className="text-xs sm:text-sm text-teal-100 leading-relaxed">
-                  Specialising in metabolic dysfunction, insulin resistance &amp;
-                  Type 2 Diabetes for working professionals worldwide.
-                </p>
+                <span className="inline-flex items-center rounded-full bg-amber-400/15 border border-amber-300/30 px-3 py-1 text-[11px] font-semibold text-amber-300 shrink-0">
+                  10+ Yrs • 1,000+ Clients
+                </span>
               </div>
             </div>
           </motion.div>

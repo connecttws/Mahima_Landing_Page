@@ -4,6 +4,7 @@ import TrustStrip from "@/components/TrustStrip";
 import BloodSugarChallengesSection from "@/components/BloodSugarChallengesSection";
 import MetabolicMethodSection from "@/components/MetabolicMethodSection";
 import ReviewsSection from "@/components/ReviewsSection";
+import TestimonialSection from "@/components/TestimonialSection";
 import MeetMahimaSection from "@/components/MeetMahimaSection";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
@@ -17,6 +18,7 @@ export default function Home() {
       <BloodSugarChallengesSection />
       <MetabolicMethodSection />
       <ReviewsSection />
+      <TestimonialSection />
       <MeetMahimaSection />
       <FAQSection />
       <Footer />
