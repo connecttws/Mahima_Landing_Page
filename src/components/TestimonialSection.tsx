@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Play,
   MessageSquareHeart,
   Video,
   ZoomIn,
@@ -34,22 +33,22 @@ const screenshotTestimonials = [
 
 const videoTestimonials = [
   {
-    src: "/WhatsApp%20Video%202026-04-04%20at%2012.18.57%20PM.mp4",
+    mediaId: "sl36pns41p",
     title: "Client Journey Story 1",
     subtitle: "Metabolic Reset Experience",
   },
   {
-    src: "/WhatsApp%20Video%202026-04-04%20at%206.24.09%20PM.mp4",
+    mediaId: "c4gq93a3d6",
     title: "Client Journey Story 2",
     subtitle: "Sustainable Nutrition & Energy",
   },
   {
-    src: "/WhatsApp%20Video%202026-04-04%20at%206.24.10%20PM.mp4",
+    mediaId: "g5yllwb5ha",
     title: "Client Journey Story 3",
     subtitle: "Blood Sugar & Habit Shift",
   },
   {
-    src: "/WhatsApp%20Video%202026-04-05%20at%207.48.00%20PM.mp4",
+    mediaId: "61jf4q2jyo",
     title: "Client Journey Story 4",
     subtitle: "Real Routine Transformation",
   },
@@ -62,23 +61,6 @@ export default function TestimonialSection() {
     client: string;
     highlight: string;
   } | null>(null);
-  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
-  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
-
-  const handlePlayVideo = (index: number) => {
-    videoRefs.current.forEach((vid, i) => {
-      if (vid && i !== index) {
-        vid.pause();
-      }
-    });
-    const target = videoRefs.current[index];
-    if (target) {
-      target.play().catch(() => {
-        // Native controls remain visible if autoplay is blocked.
-      });
-    }
-    setPlayingIndex(index);
-  };
 
   return (
     <section id="testimonials" className="py-12 md:py-20 bg-white overflow-hidden">
@@ -173,63 +155,36 @@ export default function TestimonialSection() {
           </div>
 
           <div className="flex sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-5 overflow-x-auto sm:overflow-visible snap-x snap-mandatory pb-3 sm:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-            {videoTestimonials.map((video, index) => {
-              const isPlaying = playingIndex === index;
-              return (
-                <motion.div
-                  key={video.src}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08, duration: 0.45 }}
-                  className="flex-none w-[255px] sm:w-full sm:max-w-[270px] mx-auto snap-center rounded-3xl bg-[#f4f8fc] border border-blue-950/10 p-3 shadow-md hover:shadow-xl hover:shadow-blue-950/5 transition-all flex flex-col"
-                >
-                  <div className="relative w-full h-[390px] sm:h-[420px] rounded-2xl overflow-hidden bg-[#0f2942] border border-blue-950/15 group">
-                    <video
-                      ref={(el) => {
-                        videoRefs.current[index] = el;
-                      }}
-                      src={`${video.src}#t=0.5`}
-                      preload="metadata"
-                      playsInline
-                      controls={isPlaying}
-                      onPlay={() => {
-                        videoRefs.current.forEach((vid, i) => {
-                          if (vid && i !== index) vid.pause();
-                        });
-                        setPlayingIndex(index);
-                      }}
-                      className="w-full h-full object-cover"
-                    />
+            {videoTestimonials.map((video, index) => (
+              <motion.div
+                key={video.mediaId}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: index * 0.08, duration: 0.45 }}
+                className="flex-none w-[255px] sm:w-full sm:max-w-[270px] mx-auto snap-center rounded-3xl bg-[#f4f8fc] border border-blue-950/10 p-3 shadow-md hover:shadow-xl hover:shadow-blue-950/5 transition-all flex flex-col"
+              >
+                <div className="relative w-full h-[390px] sm:h-[420px] rounded-2xl overflow-hidden bg-[#0f2942] border border-blue-950/15">
+                  <iframe
+                    src={`https://fast.wistia.net/embed/iframe/${video.mediaId}?seo=false`}
+                    title={video.title}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full border-0"
+                  />
+                </div>
 
-                    {!isPlaying && (
-                      <button
-                        type="button"
-                        onClick={() => handlePlayVideo(index)}
-                        aria-label={`Play ${video.title}`}
-                        className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-t from-[#08192b]/80 via-[#0f2942]/25 to-transparent cursor-pointer transition-opacity"
-                      >
-                        <div className="w-12 h-12 rounded-full bg-primary/95 hover:bg-primary text-white flex items-center justify-center shadow-xl ring-4 ring-white/25 transition-transform group-hover:scale-110">
-                          <Play className="w-5 h-5 ml-0.5 fill-white" />
-                        </div>
-                        <span className="mt-2.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 px-2.5 py-1 text-[10px] font-semibold text-white">
-                          Watch Story
-                        </span>
-                      </button>
-                    )}
-                  </div>
-
-                  <div className="mt-2.5 px-1 pb-0.5">
-                    <p className="font-bold text-secondary text-xs sm:text-sm">
-                      {video.title}
-                    </p>
-                    <p className="text-[11px] text-foreground/70 mt-0.5">
-                      {video.subtitle}
-                    </p>
-                  </div>
-                </motion.div>
-              );
-            })}
+                <div className="mt-2.5 px-1 pb-0.5">
+                  <p className="font-bold text-secondary text-xs sm:text-sm">
+                    {video.title}
+                  </p>
+                  <p className="text-[11px] text-foreground/70 mt-0.5">
+                    {video.subtitle}
+                  </p>
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
 
