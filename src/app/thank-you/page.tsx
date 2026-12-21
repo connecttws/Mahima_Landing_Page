@@ -88,20 +88,20 @@ export default function ThankYouPage() {
 
             <div className="mb-10">
               <h3 className="text-xs sm:text-sm font-bold tracking-widest text-primary uppercase mb-4">
-                The 4 Phases of the Metabolic Reset Method
+                The 4 Phases of ROOTED – The Metabolic Reset Method
               </h3>
               <div className="flex flex-wrap justify-center gap-3 text-xs sm:text-sm font-semibold text-secondary">
                 <span className="bg-white px-4 py-2 rounded-full shadow-xs border border-blue-950/10 flex items-center gap-2">
-                  <Stethoscope className="w-4 h-4 text-primary" /> 1. Clarity
+                  <Stethoscope className="w-4 h-4 text-primary" /> 1. Root Cause
                 </span>
                 <span className="bg-white px-4 py-2 rounded-full shadow-xs border border-blue-950/10 flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-primary" /> 2. Stabilization
+                  <Activity className="w-4 h-4 text-primary" /> 2. Stabilise
                 </span>
                 <span className="bg-white px-4 py-2 rounded-full shadow-xs border border-blue-950/10 flex items-center gap-2">
-                  <Moon className="w-4 h-4 text-primary" /> 3. Repair
+                  <Moon className="w-4 h-4 text-primary" /> 3. Restore
                 </span>
                 <span className="bg-white px-4 py-2 rounded-full shadow-xs border border-blue-950/10 flex items-center gap-2">
-                  <HeartHandshake className="w-4 h-4 text-primary" /> 4. Lock-In
+                  <HeartHandshake className="w-4 h-4 text-primary" /> 4. Sustain
                 </span>
               </div>
             </div>

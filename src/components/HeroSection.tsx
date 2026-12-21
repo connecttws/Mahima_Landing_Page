@@ -56,7 +56,7 @@ export default function HeroSection() {
             </h1>
 
             <p className="mt-3 sm:mt-4 text-sm sm:text-lg leading-relaxed sm:leading-8 text-foreground/80 font-medium max-w-3xl mx-auto">
-              A doctor-guided and nutritionist-led Metabolic Reset Method designed to address insulin resistance, metabolic stress, digestion, sleep and lifestyle factors affecting your blood sugar.
+              A doctor-guided and nutritionist-led Metabolic Reset Method designed to address insulin resistance, metabolic stress, digestion, sleep, and lifestyle factors affecting your blood sugar — works towards diabetes reversal.
             </p>
           </motion.div>
 
@@ -102,7 +102,7 @@ export default function HeroSection() {
                   ) : (
                     <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-teal-200/80">
                       <Clock className="w-3.5 h-3.5" />
-                      Understanding the 4-Phase Metabolic Reset Method
+                      Understanding ROOTED – The Metabolic Reset Method
                     </span>
                   )}
                 </div>

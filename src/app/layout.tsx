@@ -15,9 +15,9 @@ const signatureFont = Great_Vibes({
 });
 
 export const metadata: Metadata = {
-  title: "Mahima Setia | The Metabolic Reset Method",
+  title: "Mahima Setia | ROOTED – The Metabolic Reset Method",
   description:
-    "A doctor-guided and nutritionist-led Metabolic Reset Method designed to address insulin resistance, metabolic stress, digestion, sleep and lifestyle factors affecting your blood sugar.",
+    "A doctor-guided and nutritionist-led Metabolic Reset Method designed to address insulin resistance, metabolic stress, digestion, sleep, and lifestyle factors affecting your blood sugar — works towards diabetes reversal.",
 };
 
 export default function RootLayout({

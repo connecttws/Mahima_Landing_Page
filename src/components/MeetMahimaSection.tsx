@@ -116,6 +116,15 @@ export default function MeetMahimaSection() {
               <p>
                 Then I noticed that many doctors and working professionals around me were facing similar challenges.
               </p>
+              <p>
+                Knowing what to eat and actually being able to follow it in everyday life are two very different things.
+              </p>
+              <p className="text-amber-300 font-medium">
+                That understanding shapes the way I work today.
+              </p>
+              <p>
+                I don&apos;t believe in handing everyone the same diet chart. I believe in understanding the individual, identifying what is affecting their metabolic health and building a plan they can realistically follow.
+              </p>
             </div>
 
             <div className="mt-8 pt-7 border-t border-teal-800/70 flex flex-col sm:flex-row items-center justify-between gap-5">

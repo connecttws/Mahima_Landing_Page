@@ -12,31 +12,50 @@ import { useConsultation } from "@/components/ConsultationModal";
 
 const phases = [
   {
-    phase: "PHASE 1 – CLARITY",
-    title: "Understand What's Disrupting Your Blood Sugar",
-    description:
-      "Our doctor and nutritionist review your lab reports, lifestyle and symptoms to understand factors such as insulin resistance, stress-driven dysregulation, sleep deprivation and visceral fat.",
+    phase: "PHASE 1 – ROOT CAUSE",
+    title: "Understand Why Your Blood Sugar Is High",
+    paragraphs: [
+      "Before we change what you eat, we understand what is happening inside your body.",
+      "Our doctor and nutritionist assess your blood reports, insulin resistance, metabolic markers, lifestyle, sleep, stress and health history to identify the factors driving your blood sugar fluctuations.",
+    ],
+    outcome:
+      "A clear picture of your metabolic health and a personalised roadmap.",
     icon: SearchCheck,
   },
   {
-    phase: "PHASE 2 – STABILIZATION",
-    title: "Build Better Food Habits",
-    description:
-      "We adjust your food choices and eating patterns to support blood sugar management without calorie counting or depending on food-log apps.",
+    phase: "PHASE 2 – STABILISE",
+    title: "Regain Control of Your Blood Sugar",
+    paragraphs: [
+      "We work on the everyday factors that influence your glucose and insulin response.",
+      "Through personalised nutrition, meal timing, movement and practical food strategies, we help improve post-meal glucose responses, reduce fluctuations and support better insulin sensitivity.",
+      "No crash diets. No extreme restrictions. No dependence on calorie-counting apps.",
+    ],
+    outcome:
+      "Better blood sugar management and more predictable energy levels.",
     icon: UtensilsCrossed,
   },
   {
-    phase: "PHASE 3 – REPAIR",
-    title: "Focus on the Factors Affecting Your Metabolic Health",
-    description:
-      "Work on gut health, digestion, micronutrient deficiencies, sleep, stress dysregulation and inflammation through an individualised approach.",
+    phase: "PHASE 3 – RESTORE",
+    title: "Address the Metabolic Factors Holding You Back",
+    paragraphs: [
+      "Blood sugar is only one part of your metabolic health.",
+      "We address the interconnected factors that can affect your progress, including visceral fat, gut health, digestive function, nutrient deficiencies, sleep quality, stress and inflammation.",
+      "Your plan evolves as your body responds, with regular reviews and professional guidance.",
+    ],
+    outcome:
+      "Improved metabolic health, better insulin sensitivity and measurable progress in your health markers.",
     icon: HeartHandshake,
   },
   {
-    phase: "PHASE 4 – LOCK-IN",
-    title: "Make Healthy Habits Your New Normal",
-    description:
-      "Build simple and sustainable routines that fit your work, travel, family and everyday responsibilities.",
+    phase: "PHASE 4 – SUSTAIN",
+    title: "Make Your Progress Last Beyond the Program",
+    paragraphs: [
+      "The goal isn't to follow a diet for six months. It's to build a lifestyle your body can thrive on for years.",
+      "We help you establish sustainable food, movement, sleep and stress-management routines that fit your work, travel and family commitments.",
+      "We reassess your health markers, review your progress and create a long-term maintenance strategy with appropriate medical oversight.",
+    ],
+    outcome:
+      "Sustainable metabolic health and a roadmap to maintain your progress.",
     icon: ShieldCheck,
   },
 ];
@@ -64,7 +83,7 @@ export default function MetabolicMethodSection() {
             4-Phase Clinical &amp; Nutritional Framework
           </span>
           <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            The Metabolic Reset Method
+            ROOTED – The Metabolic Reset Method
           </h2>
           <p className="mt-4 text-base sm:text-lg text-white/80 leading-relaxed">
             Not Another Diet Plan. A Structured Approach to Understanding Your
@@ -96,8 +115,19 @@ export default function MetabolicMethodSection() {
                   <h3 className="text-xl font-bold text-white mb-3 leading-snug">
                     {item.title}
                   </h3>
-                  <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-                    {item.description}
+                  <div className="space-y-3 text-sm sm:text-base text-white/80 leading-relaxed">
+                    {item.paragraphs.map((text) => (
+                      <p key={text}>{text}</p>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-white/15">
+                  <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
+                    <span className="font-bold uppercase tracking-wider text-amber-300 mr-1.5">
+                      THE OUTCOME:
+                    </span>
+                    <span>{item.outcome}</span>
                   </p>
                 </div>
               </motion.div>

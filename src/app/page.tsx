@@ -17,8 +17,8 @@ export default function Home() {
       <TrustStrip />
       <BloodSugarChallengesSection />
       <MetabolicMethodSection />
-      <ReviewsSection />
       <TestimonialSection />
+      <ReviewsSection />
       <MeetMahimaSection />
       <FAQSection />
       <Footer />

@@ -7,9 +7,9 @@ import { useConsultation } from "@/components/ConsultationModal";
 
 const faqs = [
   {
-    question: "1. What is the Metabolic Reset Method?",
+    question: "1. What is ROOTED – The Metabolic Reset Method?",
     answer:
-      "It is a doctor-guided and nutritionist-led programme that focuses on blood sugar management, insulin resistance and metabolic health through four phases: Clarity, Stabilization, Repair and Lock-In.",
+      "It is a doctor-guided and nutritionist-led programme that focuses on blood sugar management, insulin resistance and metabolic health through four phases: Root Cause, Stabilise, Restore and Sustain.",
   },
   {
     question: "2. Can this programme help if my HbA1c is 9.8%?",
