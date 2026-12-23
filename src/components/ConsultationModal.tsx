@@ -3,7 +3,7 @@
 import { createContext, useContext, useState, ReactNode, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, CalendarCheck, ShieldCheck, ArrowRight } from "lucide-react";
+import { X, CalendarCheck, ShieldCheck, ArrowRight, Loader2 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 
 interface ConsultationContextType {
@@ -22,9 +22,12 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
   const [isOpen, setIsOpen] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [email, setEmail] = useState("");
+  const [gender, setGender] = useState("");
+  const [city, setCity] = useState("");
   const [hba1c, setHba1c] = useState("");
   const [focus, setFocus] = useState("Blood Sugar & HbA1c Management");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const router = useRouter();
 
   const openConsultation = () => {
@@ -32,13 +35,50 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
       window.open(SITE_CONFIG.bookingUrl, "_blank", "noopener,noreferrer");
       return;
     }
+    setErrorMessage("");
     setIsOpen(true);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setIsOpen(false);
-    router.push("/thank-you");
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setErrorMessage("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          gender,
+          city,
+          focus,
+          hba1c,
+        }),
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        setErrorMessage(data.error || "Unable to submit request. Please try again.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      setName("");
+      setPhone("");
+      setGender("");
+      setCity("");
+      setHba1c("");
+      setIsOpen(false);
+      router.push("/thank-you");
+    } catch {
+      setErrorMessage("Network error. Please check your connection and try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -123,17 +163,36 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
                   </div>
                   <div>
                     <label className="block text-xs font-semibold uppercase tracking-wider text-secondary/80 mb-1.5">
-                      Email Address *
+                      Gender *
                     </label>
-                    <input
-                      type="email"
+                    <select
                       required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="w-full rounded-xl border border-blue-950/15 bg-white px-4 py-3 text-sm text-foreground placeholder:text-foreground/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                    />
+                      value={gender}
+                      onChange={(e) => setGender(e.target.value)}
+                      className="w-full rounded-xl border border-blue-950/15 bg-white px-3 py-3 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                    >
+                      <option value="" disabled>
+                        Select gender
+                      </option>
+                      <option value="Female">Female</option>
+                      <option value="Male">Male</option>
+                      <option value="Other">Other</option>
+                    </select>
                   </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-secondary/80 mb-1.5">
+                    City *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    placeholder="e.g. Mumbai, Delhi, Bengaluru"
+                    className="w-full rounded-xl border border-blue-950/15 bg-white px-4 py-3 text-sm text-foreground placeholder:text-foreground/40 focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -166,12 +225,28 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
                   </div>
                 </div>
 
+                {errorMessage && (
+                  <p className="rounded-xl bg-red-50 border border-red-200 px-3.5 py-2.5 text-xs font-medium text-red-700">
+                    {errorMessage}
+                  </p>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25 hover:bg-teal-700 transition-all cursor-pointer"
+                  disabled={isSubmitting}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25 hover:bg-teal-700 disabled:opacity-70 disabled:cursor-not-allowed transition-all cursor-pointer"
                 >
-                  Confirm Consultation Request
-                  <ArrowRight className="w-4 h-4" />
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Submitting Request...
+                    </>
+                  ) : (
+                    <>
+                      Confirm Consultation Request
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  )}
                 </button>
 
                 <p className="flex items-center justify-center gap-1.5 text-xs text-foreground/60 pt-1">

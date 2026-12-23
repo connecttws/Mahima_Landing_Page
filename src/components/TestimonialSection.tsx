@@ -33,24 +33,24 @@ const screenshotTestimonials = [
 
 const videoTestimonials = [
   {
-    mediaId: "sl36pns41p",
-    title: "Client Journey Story 1",
-    subtitle: "Metabolic Reset Experience",
-  },
-  {
-    mediaId: "c4gq93a3d6",
-    title: "Client Journey Story 2",
-    subtitle: "Sustainable Nutrition & Energy",
-  },
-  {
     mediaId: "g5yllwb5ha",
-    title: "Client Journey Story 3",
+    title: "Client Journey Story 1",
     subtitle: "Blood Sugar & Habit Shift",
   },
   {
     mediaId: "61jf4q2jyo",
-    title: "Client Journey Story 4",
+    title: "Client Journey Story 2",
     subtitle: "Real Routine Transformation",
+  },
+  {
+    mediaId: "sl36pns41p",
+    title: "Client Journey Story 3",
+    subtitle: "Metabolic Reset Experience",
+  },
+  {
+    mediaId: "c4gq93a3d6",
+    title: "Client Journey Story 4",
+    subtitle: "Sustainable Nutrition & Energy",
   },
 ];
 

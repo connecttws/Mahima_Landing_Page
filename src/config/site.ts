@@ -5,6 +5,6 @@ export const SITE_CONFIG = {
   // Add a DaySchedule / Calendly URL here to redirect CTAs externally, or leave empty to open the consultation modal.
   bookingUrl: "",
   // Add a Wistia / YouTube / Vimeo embed URL here when the VSL video is ready.
-  vslEmbedUrl: "",
+  vslEmbedUrl: "https://fast.wistia.net/embed/iframe/ay8elmppel?seo=false&videoFoam=true",
 };
 
